@@ -33,7 +33,7 @@ from src.contextual_review_contract import require, strict_json
 from src.workflow_state import write_json
 
 VERSION = 'contextual-asr-worker-1'
-MODEL_DIR = Path('/home/kciceblue/HF/asr-models/Qwen3-ASR-1.7B')
+MODEL_DIR = Path(os.environ.get('QWEN3_ASR_MODEL_DIR', '~/HF/asr-models/Qwen3-ASR-1.7B')).expanduser()
 _GEN_KEYS = ('max_new_tokens', 'do_sample', 'temperature', 'top_p', 'top_k', 'num_beams',
              'num_return_sequences', 'repetition_penalty', 'eos_token_id', 'pad_token_id')
 _TENSOR_KEYS = {'input_ids', 'attention_mask', 'input_features', 'feature_attention_mask'}

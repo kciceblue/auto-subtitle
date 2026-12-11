@@ -101,7 +101,8 @@ def check_models() -> list[Result]:
 def check_gemma() -> list[Result]:
     profile = json.loads(WRITER_PROFILE.read_text(encoding='utf-8'))
     weights = (WRITER_PROFILE.parent / profile['weights']).resolve()
-    binary = Path(profile['server_binary'])
+    raw_binary = Path(profile['server_binary']).expanduser()
+    binary = (raw_binary if raw_binary.is_absolute() else WRITER_PROFILE.parent / raw_binary).resolve()
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
         probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
